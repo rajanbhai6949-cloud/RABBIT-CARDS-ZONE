@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Rabbit Zone · Premium Cards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #0a0e1a;
+            color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(245, 176, 66, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(75, 224, 107, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(100, 80, 255, 0.03) 0%, transparent 50%);
+            animation: bgPulse 6s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes bgPulse {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1.1) rotate(3deg);
+                opacity: 1;
+            }
+        }
+
+        .app {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(19, 26, 34, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 215, 0, 0.06), 0 0 80px rgba(245, 176, 66, 0.03);
+            overflow: hidden;
+            padding: 18px 16px 12px;
+            min-height: 90vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Buttons */
+        .float-btn {
+            position: fixed;
+            right: 24px;
+            z-index: 9999;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #fff;
+            cursor: pointer;
+        }
+        .float-btn:hover {
+            transform: scale(1.12);
+        }
+        .float-btn:active {
+            transform: scale(0.92);
+        }
+        .float-btn .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: ringPulseCommon 2s ease-out infinite;
+            pointer-events: none;
+        }
+        .float-btn .pulse-ring:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        @keyframes ringPulseCommon {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+        .float-btn .status-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid #131a22;
+            animation: dotPulseCommon 1.2s ease-in-out infinite;
+        }
+        @keyframes dotPulseCommon {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.4);
+                opacity: 0.7;
+            }
+        }
+        .float-btn .tooltip {
+            position: absolute;
+            right: 0;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            font-family: 'Courier New', monospace;
+        }
+        .float-btn:hover .tooltip {
+            opacity: 1;
+        }
+
+        .telegram-float {
+            bottom: 24px;
+            background: linear-gradient(145deg, #1a2a4a, #0d1a3a);
+            border: 2px solid rgba(79, 163, 240, 0.6);
+            box-shadow: 0 0 30px rgba(79, 163, 240, 0.3), 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(79, 163, 240, 0.05);
+            animation: telegramFloat 3s ease-in-out infinite;
+        }
+        .telegram-float:hover {
+            border-color: #4fa3f0;
+            box-shadow: 0 0 50px rgba(79, 163, 240, 0.5), 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+        .telegram-float .tg-icon {
+            font-size: 28px;
+            color: #4fa3f0;
+            text-shadow: 0 0 20px rgba(79, 163, 240, 0.5);
+            position: relative;
+        }
+        .telegram-float .tg-icon .fa-telegram-plane {
+            filter: drop-shadow(0 0 10px rgba(79, 163, 240, 0.4));
+        }
+        .telegram-float .pulse-ring {
+            border: 2px solid rgba(79, 163, 240, 0.3);
+        }
+        .telegram-float .status-dot {
+            background: #4fa3f0;
+            box-shadow: 0 0 16px rgba(79, 163, 240, 0.6);
+        }
+        .telegram-float .tooltip {
+            bottom: 68px;
+            background: #1a2a4a;
+            color: #c7d9f0;
+            border: 1px solid rgba(79, 163, 240, 0.3);
+        }
+        @keyframes telegramFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .whatsapp-float {
+            bottom: 100px;
+            background: linear-gradient(145deg, #075e54, #128C7E);
+            border: 2px solid rgba(37, 211, 102, 0.5);
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.25), 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(37, 211, 102, 0.05);
+            animation: whatsappFloat 3s ease-in-out infinite;
+        }
+        .whatsapp-float:hover {
+            border-color: #25d366;
+            box-shadow: 0 0 50px rgba(37, 211, 102, 0.4), 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+        .whatsapp-float .wa-icon {
+            font-size: 28px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            position: relative;
+        }
+        .whatsapp-float .wa-icon .fa-whatsapp {
+            filter: drop-shadow(0 0 8px rgba(37, 211, 102, 0.3));
+        }
+        .whatsapp-float .pulse-ring {
+            border: 2px solid rgba(37, 211, 102, 0.3);
+        }
+        .whatsapp-float .status-dot {
+            background: #25d366;
+            box-shadow: 0 0 16px rgba(37, 211, 102, 0.6);
+        }
+        .whatsapp-float .tooltip {
+            bottom: 68px;
+            background: #075e54;
+            color: #fff;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+        }
+        @keyframes whatsappFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .top-bar .left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-bar .left .logo-small {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1a2a3a, #0d1a2a);
+            border: 2px solid rgba(245, 176, 66, 0.3);
+            box-shadow: 0 0 20px rgba(245, 176, 66, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+        .top-bar .left .logo-small span {
+            font-size: 16px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f5b042, #f7d875);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+        .top-bar .left .logo-small::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 50%;
+            border: 1px solid rgba(245, 176, 66, 0.08);
+            animation: logoRing 3s ease-out infinite;
+        }
+        @keyframes logoRing {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+        .top-bar .left h1 {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f5b042, #f7d875);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+        .top-bar .badge {
+            background: #2a313c;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #f5b042;
+            border: 1px solid #3d4a5a;
+        }
+        .top-bar .right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-bar .right a {
+            color: #8bb3f0;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            background: #1e2835;
+            padding: 4px 12px;
+            border-radius: 40px;
+            border: 1px solid #2d3a4a;
+            transition: 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .top-bar .right a:hover {
+            background: #2a3648;
+        }
+
+        .wa-channel-btn {
+            background: linear-gradient(145deg, #075e54, #128C7E) !important;
+            border: 1px solid rgba(37, 211, 102, 0.4) !important;
+            color: #fff !important;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.15), inset 0 0 30px rgba(37, 211, 102, 0.05) !important;
+            animation: waBtnGlow 2s ease-in-out infinite;
+            font-weight: 600 !important;
+        }
+        .wa-channel-btn:hover {
+            box-shadow: 0 0 40px rgba(37, 211, 102, 0.3), inset 0 0 40px rgba(37, 211, 102, 0.1) !important;
+            border-color: #25d366 !important;
+            transform: scale(1.02);
+        }
+        .wa-channel-btn i {
+            color: #25d366 !important;
+            font-size: 14px !important;
+            text-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+        }
+        @keyframes waBtnGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(37, 211, 102, 0.15), inset 0 0 30px rgba(37, 211, 102, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(37, 211, 102, 0.3), inset 0 0 50px rgba(37, 211, 102, 0.1);
+            }
+        }
+
+        .tg-channel-btn {
+            background: #1e2835 !important;
+            border: 1px solid #2d3a4a !important;
+            color: #8bb3f0 !important;
+        }
+        .tg-channel-btn i {
+            color: #4fa3f0 !important;
+        }
+        .tg-channel-btn:hover {
+            background: #2a3648 !important;
+        }
+
+        .home-btn-only {
+            background: #2a313c;
+            color: #f5b042;
+            border: 1px solid #3d4a5a;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .home-btn-only:hover {
+            background: #3a4a5a;
+            border-color: #f5b042;
+        }
+        .home-btn-only i {
+            font-size: 14px;
+        }
+
+        .welcome-board {
+            background: linear-gradient(145deg, #1a2a3a, #0d1a2a);
+            border: 1px solid rgba(245, 176, 66, 0.2);
+            border-radius: 20px;
+            padding: 28px 20px;
+            margin-bottom: 18px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(245, 176, 66, 0.04), inset 0 0 60px rgba(245, 176, 66, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-board::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(245, 176, 66, 0.04) 0%, transparent 60%);
+            animation: welcomeGlow 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes welcomeGlow {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+        .welcome-board .welcome-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .welcome-board h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #f5d78e;
+            position: relative;
+            z-index: 1;
+        }
+        .welcome-board p {
+            font-size: 15px;
+            color: #9aaec9;
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+        }
+
+        .main-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+        .main-option {
+            background: #1e2835;
+            border-radius: 20px;
+            padding: 28px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #2d3a4a;
+            position: relative;
+            overflow: hidden;
+        }
+        .main-option:hover {
+            transform: translateY(-4px);
+            border-color: #f5b042;
+            box-shadow: 0 8px 30px rgba(245, 176, 66, 0.1);
+        }
+        .main-option:active {
+            transform: scale(0.96);
+        }
+        .main-option .option-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .main-option .option-icon.credit {
+            color: #f5b042;
+        }
+        .main-option .option-icon.google {
+            color: #4be06b;
+        }
+        .main-option .option-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .main-option .option-sub {
+            font-size: 12px;
+            color: #9aaec9;
+            margin-top: 4px;
+        }
+        .main-option .option-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 9px;
+            background: #f5b042;
+            color: #0b0e14;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        .main-option .option-badge.green {
+            background: #4be06b;
+        }
+        .main-option .option-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            opacity: 0.05;
+            transition: opacity 0.3s ease;
+        }
+        .main-option:hover .option-glow {
+            opacity: 0.15;
+        }
+        .main-option .option-glow.credit-glow {
+            background: radial-gradient(circle at 50% 50%, #f5b042 0%, transparent 60%);
+        }
+        .main-option .option-glow.google-glow {
+            background: radial-gradient(circle at 50% 50%, #4be06b 0%, transparent 60%);
+        }
+
+        .options-description {
+            background: linear-gradient(145deg, #1a2533, #0d1a2a);
+            border: 1px solid rgba(245, 176, 66, 0.08);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        .options-description::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(245, 176, 66, 0.03) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .options-description .desc-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 5px 0;
+            font-size: 13px;
+            color: #b0c5e0;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        .options-description .desc-item .desc-icon {
+            font-size: 14px;
+            min-width: 20px;
+            margin-top: 2px;
+        }
+        .options-description .desc-item .desc-icon.visa {
+            color: #4fa3f0;
+        }
+        .options-description .desc-item .desc-icon.master {
+            color: #ff6b6b;
+        }
+        .options-description .desc-item .desc-icon.premium {
+            color: #f5b042;
+        }
+        .options-description .desc-item .desc-text strong {
+            color: #fff;
+            font-weight: 600;
+        }
+        .options-description .desc-item .desc-text .highlight-visa {
+            color: #4fa3f0;
+            font-weight: 500;
+        }
+        .options-description .desc-item .desc-text .highlight-master {
+            color: #ff6b6b;
+            font-weight: 500;
+        }
+        .options-description .desc-item .desc-text .highlight-premium {
+            color: #f5b042;
+            font-weight: 500;
+        }
+
+        #selectionPage .selection-content {
+            display: flex;
+            flex-direction: column;
+            min-height: 70vh;
+            justify-content: center;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            background: #1e2835;
+            padding: 10px 6px;
+            border-radius: 60px;
+            margin-bottom: 12px;
+            border: 1px solid #2d3a4a;
+            flex-wrap: wrap;
+        }
+        .stats-row .stat-item {
+            text-align: center;
+            padding: 0 6px;
+        }
+        .stats-row .stat-item .num {
+            font-weight: 700;
+            font-size: 17px;
+            color: #fff;
+            transition: color 0.2s;
+        }
+        .stats-row .stat-item .num.flash-up {
+            color: #4be06b;
+        }
+        .stats-row .stat-item .num.flash-down {
+            color: #ff6b6b;
+        }
+        .stats-row .stat-item .label {
+            font-size: 9px;
+            color: #9aaec9;
+            display: block;
+            margin-top: 1px;
+        }
+        .stats-row .stat-item .stars {
+            color: #f5b042;
+            font-size: 14px;
+        }
+        .stats-row .stat-item .stat-icon {
+            font-size: 12px;
+            display: block;
+            margin-bottom: 1px;
+        }
+        .stats-row .stat-item .stat-icon.green {
+            color: #4be06b;
+        }
+        .stats-row .stat-item .stat-icon.gold {
+            color: #f5b042;
+        }
+        .stats-row .stat-item .stat-icon.blue {
+            color: #4fa3f0;
+        }
+
+        .live-feed {
+            background: linear-gradient(145deg, #0a1a0a, #0d1f0d);
+            border: 1px solid #2a5a2a;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 30px rgba(0, 255, 100, 0.06), inset 0 0 30px rgba(0, 255, 100, 0.03);
+            position: relative;
+            overflow: hidden;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .live-feed::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 255, 100, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+            animation: feedGlow 4s ease-in-out infinite;
+        }
+        @keyframes feedGlow {
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+        .live-feed .feed-dot {
+            width: 10px;
+            height: 10px;
+            background: #4be06b;
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: dotPulse 1.2s ease-in-out infinite;
+            box-shadow: 0 0 16px rgba(75, 224, 107, 0.6);
+            position: relative;
+            z-index: 2;
+        }
+        @keyframes dotPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.4);
+                opacity: 0.7;
+            }
+        }
+        .live-feed .feed-text {
+            font-size: 13px;
+            color: #8bddb0;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .live-feed .feed-text .highlight {
+            color: #f5b042;
+            font-weight: 600;
+        }
+        .live-feed .feed-text .card-type {
+            color: #8ab4ff;
+            font-weight: 600;
+        }
+        .live-feed .feed-icon {
+            color: #4be06b;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+            animation: iconPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes iconPulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .discount-banner {
+            background: linear-gradient(145deg, #2d1f0e, #1f160c);
+            border-left: 4px solid #f5b042;
+            padding: 10px 14px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #f5d78e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 30px rgba(245, 176, 66, 0.05);
+        }
+        .discount-banner i {
+            color: #f5b042;
+            font-size: 18px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .tab {
+            background: #1e2835;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #b0c5e0;
+            border: 1px solid #2d3a4a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab.active {
+            background: #f5b042;
+            color: #131a22;
+            border-color: #f5b042;
+        }
+        .tab:hover {
+            opacity: 0.8;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 12px 0 10px;
+        }
+        .section-title h3 {
+            font-weight: 600;
+            font-size: 17px;
+            color: #fff;
+        }
+
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .card-item {
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 85.6 / 53.98;
+            border-radius: 12px;
+            padding: 18px 16px 14px;
+            color: #fff;
+            position: relative;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(145deg, #1a2a6c, #0f1a3a);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            animation: cardGlowPulse 3s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        @keyframes cardGlowPulse {
+            0%,
+            100% {
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8), 0 0 30px rgba(245, 176, 66, 0.04), 0 0 60px rgba(245, 176, 66, 0.02);
+            }
+            50% {
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8), 0 0 50px rgba(245, 176, 66, 0.12), 0 0 100px rgba(245, 176, 66, 0.04);
+            }
+        }
+        .card-item::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -60%;
+            width: 220%;
+            height: 220%;
+            background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.25) 0%, transparent 50%);
+            pointer-events: none;
+            opacity: 0.9;
+            transform: rotate(20deg);
+            z-index: 1;
+        }
+        .card-item::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -50%;
+            width: 180%;
+            height: 180%;
+            background: radial-gradient(circle at 75% 80%, rgba(255, 215, 0, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+            animation: goldenGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes goldenGlow {
+            0% {
+                opacity: 0.3;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 0.8;
+                transform: scale(1.15);
+            }
+        }
+        .card-item .card-edge-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 40%, transparent 70%, rgba(255, 215, 0, 0.06) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card-item.visa {
+            background: linear-gradient(145deg, #0033cc, #000066);
+            border-color: rgba(0, 51, 204, 0.4);
+        }
+        .card-item.visa::before {
+            background: radial-gradient(circle at 30% 25%, rgba(50, 150, 255, 0.25) 0%, transparent 50%);
+        }
+        .card-item.visa::after {
+            background: radial-gradient(circle at 75% 80%, rgba(0, 102, 255, 0.15) 0%, transparent 50%);
+        }
+        .card-item.master {
+            background: linear-gradient(145deg, #cc0000, #660000);
+            border-color: rgba(204, 0, 0, 0.4);
+        }
+        .card-item.master::before {
+            background: radial-gradient(circle at 30% 25%, rgba(255, 80, 80, 0.25) 0%, transparent 50%);
+        }
+        .card-item.master::after {
+            background: radial-gradient(circle at 75% 80%, rgba(255, 0, 0, 0.15) 0%, transparent 50%);
+        }
+        .card-item.gold {
+            background: linear-gradient(145deg, #b8860b, #3a2a0a);
+            border-color: rgba(184, 134, 11, 0.4);
+        }
+        .card-item.gold::before {
+            background: radial-gradient(circle at 30% 25%, rgba(255, 215, 0, 0.25) 0%, transparent 50%);
+        }
+        .card-item.gold::after {
+            background: radial-gradient(circle at 75% 80%, rgba(255, 215, 0, 0.2) 0%, transparent 50%);
+        }
+        .card-item.platinum {
+            background: linear-gradient(145deg, #b8860b, #3a2a0a);
+            border-color: rgba(184, 134, 11, 0.4);
+        }
+        .card-item.platinum::before {
+            background: radial-gradient(circle at 30% 25%, rgba(255, 215, 0, 0.25) 0%, transparent 50%);
+        }
+        .card-item.platinum::after {
+            background: radial-gradient(circle at 75% 80%, rgba(255, 215, 0, 0.2) 0%, transparent 50%);
+        }
+        .card-item.black {
+            background: linear-gradient(145deg, #b8860b, #3a2a0a);
+            border-color: rgba(184, 134, 11, 0.4);
+        }
+        .card-item.black::before {
+            background: radial-gradient(circle at 30% 25%, rgba(255, 215, 0, 0.25) 0%, transparent 50%);
+        }
+        .card-item.black::after {
+            background: radial-gradient(circle at 75% 80%, rgba(255, 215, 0, 0.2) 0%, transparent 50%);
+        }
+
+        .card-item .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+        }
+        .card-item .card-chip {
+            font-size: 22px;
+            color: #c9a84c;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
+        }
+        .card-item .card-network {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+        }
+        .card-item .card-number {
+            font-family: 'Courier New', monospace;
+            font-size: 17px;
+            letter-spacing: 2px;
+            margin: 6px 0 4px;
+            color: #fff;
+            text-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+            position: relative;
+            z-index: 2;
+            word-break: break-all;
+        }
+        .card-item .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 2;
+        }
+        .card-item .card-holder {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #e0e8ff;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+        }
+        .card-item .card-expiry {
+            font-size: 10px;
+            color: #c0d0e0;
+            text-align: right;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+        .card-item .card-type-badge {
+            font-size: 9px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 10px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #d0e0ff;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            margin-top: 4px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-price-limit {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+            border-top: 1px solid rgba(255, 215, 0, 0.15);
+            padding-top: 6px;
+            position: relative;
+            z-index: 2;
+        }
+        .card-price {
+            font-weight: 700;
+            font-size: 18px;
+            color: #f5b042;
+            text-shadow: 0 0 20px rgba(245, 176, 66, 0.15);
+        }
+        .card-limit {
+            font-weight: 700;
+            font-size: 12px;
+            color: #4be06b;
+            text-shadow: 0 0 20px rgba(75, 224, 107, 0.3), 0 0 40px rgba(75, 224, 107, 0.1);
+            background: rgba(75, 224, 107, 0.1);
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid rgba(75, 224, 107, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .card-limit i {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+        .card-limit .limit-amount {
+            font-weight: 800;
+            color: #f5b042;
+            margin-left: 2px;
+        }
+
+        .flag {
+            font-size: 13px;
+            margin-right: 3px;
+        }
+
+        .buy-btn-wrapper {
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 340px;
+        }
+        .btn-buy-card {
+            border: none;
+            padding: 10px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #1a1a2e 0%, #8a1a1a 30%, #f5b042 60%, #1a1a2e 100%);
+            color: #fff;
+            box-shadow: 0 4px 0 #0a0a14, 0 0 30px rgba(255, 215, 0, 0.15), 0 0 60px rgba(255, 50, 50, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-size: 200% 200%;
+            animation: btnGradientMove 4s ease-in-out infinite;
+        }
+        @keyframes btnGradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .btn-buy-card i {
+            color: #f5b042;
+        }
+        .btn-buy-card:hover {
+            box-shadow: 0 4px 0 #0a0a14, 0 0 50px rgba(255, 215, 0, 0.3), 0 0 100px rgba(255, 50, 50, 0.15);
+            transform: translateY(-2px);
+        }
+        .btn-buy-card:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 0 #0a0a14;
+        }
+
+        .card-item.google-play {
+            border-color: rgba(75, 224, 107, 0.3);
+        }
+        .card-item.google-play .card-network {
+            font-size: 22px;
+            color: #4be06b;
+        }
+        .card-item.google-play .card-price {
+            color: #4be06b;
+        }
+        .google-play-icon {
+            font-size: 32px;
+            color: #4be06b;
+            text-shadow: 0 0 30px rgba(75, 224, 107, 0.3);
+        }
+        .card-item.gp-black {
+            background: linear-gradient(145deg, #1a1a2e, #0a0a14);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .card-item.gp-black::before {
+            background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+        }
+        .card-item.gp-black::after {
+            background: radial-gradient(circle at 75% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        }
+        .card-item.gp-white {
+            background: linear-gradient(145deg, #e8e8f0, #c8c8d8);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .card-item.gp-white .card-holder,
+        .card-item.gp-white .card-expiry,
+        .card-item.gp-white .card-type-badge,
+        .card-item.gp-white .card-number {
+            color: #1a1a2e;
+        }
+        .card-item.gp-white::before {
+            background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.5) 0%, transparent 50%);
+        }
+        .card-item.gp-white::after {
+            background: radial-gradient(circle at 75% 80%, rgba(200, 200, 220, 0.3) 0%, transparent 50%);
+        }
+        .card-item.gp-red {
+            background: linear-gradient(145deg, #8a1a1a, #4a0a0a);
+            border-color: rgba(255, 50, 50, 0.3);
+        }
+        .card-item.gp-red::before {
+            background: radial-gradient(circle at 30% 25%, rgba(255, 80, 80, 0.2) 0%, transparent 50%);
+        }
+        .card-item.gp-red::after {
+            background: radial-gradient(circle at 75% 80%, rgba(255, 50, 50, 0.15) 0%, transparent 50%);
+        }
+        .card-item.gp-green {
+            background: linear-gradient(145deg, #0a6a2a, #043a14);
+            border-color: rgba(75, 224, 107, 0.3);
+        }
+        .card-item.gp-green::before {
+            background: radial-gradient(circle at 30% 25%, rgba(75, 224, 107, 0.2) 0%, transparent 50%);
+        }
+        .card-item.gp-green::after {
+            background: radial-gradient(circle at 75% 80%, rgba(75, 224, 107, 0.15) 0%, transparent 50%);
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 4px;
+            border-top: 1px solid #25303f;
+            margin-top: 8px;
+        }
+        .nav-item {
+            color: #7b8fa8;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+        .nav-item i {
+            font-size: 18px;
+        }
+        .nav-item.active {
+            color: #f5b042;
+            background: #1e2835;
+        }
+        .nav-item:hover {
+            color: #f5b042;
+        }
+
+        .made-with {
+            text-align: center;
+            color: #3b4b5e;
+            font-size: 11px;
+            margin-top: 12px;
+            border-top: 1px solid #1e2835;
+            padding-top: 12px;
+        }
+
+        .whatsapp-support-page {
+            background: linear-gradient(145deg, #075e54, #128C7E);
+            border: 1px solid rgba(37, 211, 102, 0.4);
+            border-radius: 60px;
+            padding: 14px 20px;
+            margin: 12px 0 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.15), inset 0 0 40px rgba(37, 211, 102, 0.05);
+            animation: waPageGlow 2s ease-in-out infinite;
+        }
+        .whatsapp-support-page:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 50px rgba(37, 211, 102, 0.3), inset 0 0 50px rgba(37, 211, 102, 0.1);
+            border-color: #25d366;
+        }
+        .whatsapp-support-page:active {
+            transform: scale(0.96);
+        }
+        @keyframes waPageGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(37, 211, 102, 0.15), inset 0 0 40px rgba(37, 211, 102, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(37, 211, 102, 0.3), inset 0 0 60px rgba(37, 211, 102, 0.1);
+            }
+        }
+        .whatsapp-support-page i {
+            font-size: 24px;
+            color: #25d366;
+            text-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+        }
+        .whatsapp-support-page .wa-text {
+            font-size: 15px;
+        }
+        .whatsapp-support-page .wa-number {
+            font-size: 13px;
+            opacity: 0.8;
+            font-family: 'Courier New', monospace;
+        }
+
+        .telegram-support-page {
+            background: #1e2835;
+            border: 1px solid #2d3a4a;
+            border-radius: 60px;
+            padding: 14px 20px;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #8bb3f0;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .telegram-support-page:hover {
+            background: #2a3648;
+            border-color: #4fa3f0;
+        }
+        .telegram-support-page i {
+            font-size: 24px;
+            color: #4fa3f0;
+        }
+
+        .card-preview-box {
+            background: #1b2533;
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin-bottom: 18px;
+            border: 1px solid #2f3d50;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+        }
+        .card-preview-box .row {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0;
+        }
+        .card-preview-box .label {
+            color: #9aaec9;
+            font-size: 14px;
+        }
+        .card-preview-box .value {
+            font-weight: 600;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+        .card-preview-box .price-lg {
+            font-size: 26px;
+            font-weight: 700;
+            color: #f5b042;
+        }
+        .card-preview-box .divider {
+            border-top: 1px solid #2d3a4a;
+            margin: 16px 0;
+        }
+        .card-preview-box .status-badge {
+            color: #6bdb8b;
+            background: #1f4d3a;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        .gp-code-display {
+            text-align: center;
+            padding: 12px 0 6px;
+        }
+        .gp-code-display .gp-label {
+            font-size: 14px;
+            color: #9aaec9;
+            margin-bottom: 8px;
+        }
+        .gp-code-display .gp-code {
+            font-size: 22px;
+            font-weight: 700;
+            color: #4be06b;
+            text-shadow: 0 0 30px rgba(75, 224, 107, 0.2);
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+            background: rgba(75, 224, 107, 0.05);
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(75, 224, 107, 0.1);
+            display: inline-block;
+            word-break: keep-all;
+        }
+        .gp-code-display .gp-balance-info {
+            font-size: 13px;
+            color: #8bddb0;
+            margin-top: 8px;
+        }
+        .gp-code-display .gp-balance-info strong {
+            color: #f5b042;
+        }
+
+        .btn-pay-now {
+            background: linear-gradient(135deg, #f5b042, #e69a2e);
+            border: none;
+            padding: 14px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #0b0e14;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b87a2a, 0 0 30px rgba(245, 176, 66, 0.15);
+            transition: 0.1s;
+            margin: 14px 0 10px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-pay-now i.fa-shopping-cart {
+            font-size: 20px;
+        }
+        .btn-pay-now:active {
+            transform: scale(0.96);
+        }
+
+        .telegram-ask {
+            text-align: center;
+            margin: 8px 0 4px;
+            font-size: 14px;
+        }
+        .telegram-ask a {
+            color: #4fa3f0;
+            text-decoration: none;
+            font-weight: 600;
+            background: #1a2a3a;
+            padding: 6px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 1px solid #2d4a6a;
+            transition: 0.2s;
+        }
+        .telegram-ask a i {
+            margin-right: 8px;
+        }
+        .telegram-ask a:hover {
+            background: #2a3a4a;
+            border-color: #4fa3f0;
+        }
+
+        .back-link {
+            color: #8bb3f0;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px dashed #3d5a7a;
+            display: inline-block;
+            margin-top: 6px;
+            cursor: pointer;
+        }
+
+        .upi-payment-box {
+            background: #1b2533;
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin: 12px 0;
+            border: 1px solid #2f3d50;
+        }
+        .timer-red {
+            background: #2a0a0a;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #ff3b3b;
+            display: inline-block;
+            border: 1px solid #5a1a1a;
+            font-size: 22px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.25), inset 0 0 30px rgba(255, 0, 0, 0.1);
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(255, 50, 50, 0.5);
+        }
+        .upi-box {
+            background: #0f161f;
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin: 14px 0;
+            border: 1px solid #2d3a4a;
+            text-align: center;
+        }
+        .upi-box .upi-id {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f5b042;
+            background: #1e2835;
+            padding: 10px 12px;
+            border-radius: 60px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            border: 1px solid #3d4a5a;
+            word-break: break-all;
+        }
+        .qr-container {
+            background: white;
+            padding: 16px;
+            border-radius: 24px;
+            display: inline-block;
+            margin: 10px auto;
+            text-align: center;
+        }
+        .qr-container canvas,
+        .qr-container img {
+            display: block;
+            margin: 0 auto;
+            width: 180px;
+            height: 180px;
+        }
+        .step-list {
+            margin: 16px 0 12px;
+            padding-left: 18px;
+            color: #c7d9f0;
+            font-size: 14px;
+        }
+        .step-list li {
+            margin-bottom: 8px;
+        }
+        .input-utr {
+            background: #0f161f;
+            border: 1px solid #2d3a4a;
+            border-radius: 60px;
+            padding: 14px 18px;
+            width: 100%;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            margin: 8px 0 12px;
+        }
+        .input-utr::placeholder {
+            color: #5a6f88;
+        }
+        .btn-submit-pay {
+            background: #2a7a4a;
+            border: none;
+            padding: 14px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #fff;
+            transition: 0.2s;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #1a4d2e;
+            letter-spacing: 0.5px;
+        }
+        .btn-submit-pay:active {
+            transform: scale(0.96);
+        }
+        .copy-btn {
+            background: #2a3648;
+            border: none;
+            color: #f5b042;
+            padding: 6px 18px;
+            border-radius: 40px;
+            margin-top: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .copy-btn:hover {
+            background: #3a4a5a;
+        }
+
+        /* ===== FAILED PAGE ===== */
+        #failedPage {
+            text-align: center;
+            padding: 20px 10px;
+        }
+        #failedPage .failed-icon {
+            font-size: 80px;
+            color: #ff6b6b;
+            margin-bottom: 16px;
+            animation: shake 0.8s ease-in-out infinite;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-8deg);
+            }
+            75% {
+                transform: rotate(8deg);
+            }
+        }
+        #failedPage h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 8px;
+        }
+        #failedPage .sub-text {
+            color: #c7d9f0;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 320px;
+            margin: 0 auto 16px;
+        }
+        #failedPage .failed-reasons {
+            background: #1b2533;
+            border-radius: 20px;
+            padding: 16px 18px;
+            border: 1px solid #5a2a2a;
+            text-align: left;
+            margin: 12px 0 20px;
+        }
+        #failedPage .failed-reasons li {
+            color: #d0d8e8;
+            font-size: 13px;
+            padding: 5px 0;
+            border-bottom: 1px solid #2a3a3a;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #failedPage .failed-reasons li:last-child {
+            border-bottom: none;
+        }
+        #failedPage .failed-reasons li i {
+            color: #ff6b6b;
+            font-size: 14px;
+            width: 20px;
+        }
+        .btn-retry {
+            background: #f5b042;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #0b0e14;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b87a2a;
+            transition: 0.1s;
+            margin-top: 10px;
+        }
+        .btn-retry:active {
+            transform: scale(0.96);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .flex-center {
+            display: flex;
+            justify-content: center;
+        }
+
+        #cardsContainer {
+            display: none;
+        }
+        #cardsContainer.show {
+            display: block;
+        }
+
+        #googlePlayContainer {
+            display: none;
+        }
+        #googlePlayContainer.show {
+            display: block;
+        }
+
+        #selectionPage {
+            min-height: 80vh;
+        }
+        #selectionPage .selection-content {
+            display: flex;
+            flex-direction: column;
+            min-height: 70vh;
+            justify-content: center;
+        }
+
+        .section-title .count-badge {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== FLOATING TELEGRAM BUTTON ===== -->
+    <a href="https://t.me/Jacktrustedseller" target="_blank" rel="noopener" class="float-btn telegram-float" id="supportRobot">
+        <span class="pulse-ring"></span>
+        <span class="pulse-ring"></span>
+        <span class="status-dot"></span>
+        <span class="tg-icon"><i class="fab fa-telegram-plane"></i></span>
+        <span class="tooltip">✈️ @Jacktrustedseller</span>
+    </a>
+
+    <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+    <a href="https://wa.me/918128866862?text=Hello%20Rabbit%20Zone%20Team%2C%20I%20need%20help%20with%20card%20purchase" target="_blank" rel="noopener" class="float-btn whatsapp-float" id="whatsappFloat">
+        <span class="pulse-ring"></span>
+        <span class="pulse-ring"></span>
+        <span class="status-dot"></span>
+        <span class="wa-icon"><i class="fab fa-whatsapp"></i></span>
+        <span class="tooltip">💬 WhatsApp Support</span>
+    </a>
+
+    <div class="app" id="app">
+
+        <!-- ============================================================ -->
+        <!-- PAGE 1: SELECTION -->
+        <!-- ============================================================ -->
+        <div class="page active" id="selectionPage">
+            <div class="top-bar">
+                <div class="left">
+                    <div class="logo-small"><span>RZ</span></div>
+                    <h1>RABBIT ZONE</h1>
+                    <span class="badge"><i class="fas fa-bolt"></i> PREMIUM</span>
+                </div>
+                <div class="right">
+                    <a href="https://t.me/+owoc7ksy0KQ5NDdl" target="_blank" rel="noopener" class="tg-channel-btn">
+                        <i class="fab fa-telegram"></i> Channel
+                    </a>
+                    <a href="https://whatsapp.com/channel/0029Vb8AucOI7BeAWjvcfi1C" target="_blank" rel="noopener" class="wa-channel-btn">
+                        <i class="fab fa-whatsapp"></i> Channel
+                    </a>
+                    <a id="topSupportLink" style="cursor:pointer;"><i class="fas fa-headset"></i></a>
+                </div>
+            </div>
+
+            <div class="selection-content">
+                <div class="welcome-board">
+                    <span class="welcome-icon">🎯</span>
+                    <h2>Which card do you need?</h2>
+                    <p>Select your preferred card type below</p>
+                </div>
+
+                <div class="main-options" id="mainOptions">
+                    <div class="main-option" data-section="cards" id="optionCards">
+                        <span class="option-glow credit-glow"></span>
+                        <span class="option-badge">🔥 POPULAR</span>
+                        <span class="option-icon credit"><i class="fas fa-credit-card"></i></span>
+                        <div class="option-title">💳 Cards</div>
+                        <div class="option-sub">VISA • MasterCard • Premium</div>
+                    </div>
+                    <div class="main-option" data-section="googleplay" id="optionGoogle">
+                        <span class="option-glow google-glow"></span>
+                        <span class="option-badge green">🎮 NEW</span>
+                        <span class="option-icon google"><i class="fab fa-google-play"></i></span>
+                        <div class="option-title">▶️ Google Play</div>
+                        <div class="option-sub">Gift Cards Available</div>
+                    </div>
+                </div>
+
+                <div class="options-description">
+                    <div class="desc-item">
+                        <span class="desc-icon visa"><i class="fas fa-credit-card"></i></span>
+                        <span class="desc-text">
+                            <strong>VISA CARDS</strong> — Best for <span class="highlight-visa">Free Fire, PUBG, BGMI</span> and other gaming apps.
+                        </span>
+                    </div>
+                    <div class="desc-item">
+                        <span class="desc-icon master"><i class="fas fa-credit-card"></i></span>
+                        <span class="desc-text">
+                            <strong>MasterCard</strong> — Use for <span class="highlight-master">Online Shopping</span> and <span class="highlight-master">Diamond / UC Purchases</span>.
+                        </span>
+                    </div>
+                    <div class="desc-item">
+                        <span class="desc-icon premium"><i class="fas fa-crown"></i></span>
+                        <span class="desc-text">
+                            <strong>Premium Cards</strong> — <span class="highlight-premium">All in one</span> — Gaming, Shopping, Subscriptions — everything included!
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="made-with">Made with Replit <i class="fas fa-heart" style="color:#f5b042;"></i></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 2: CARDS DISPLAY -->
+        <!-- ============================================================ -->
+        <div class="page" id="cardsPage">
+
+            <div class="top-bar">
+                <div class="left">
+                    <div class="logo-small"><span>RZ</span></div>
+                    <h1>RABBIT ZONE</h1>
+                    <span class="badge"><i class="fas fa-bolt"></i> PREMIUM</span>
+                </div>
+                <div class="right">
+                    <button class="home-btn-only" id="backHomeBtn">
+                        <i class="fas fa-home"></i> Back Home
+                    </button>
+                    <a href="https://t.me/+owoc7ksy0KQ5NDdl" target="_blank" rel="noopener" class="tg-channel-btn" style="font-size:11px; padding:4px 10px;">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="https://whatsapp.com/channel/0029Vb8AucOI7BeAWjvcfi1C" target="_blank" rel="noopener" class="wa-channel-btn" style="font-size:11px; padding:4px 10px;">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a id="cardsSupportLink" style="cursor:pointer;"><i class="fas fa-headset"></i></a>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="num" id="onlineCount">74</span>
+                    <span class="label"><i class="fas fa-circle" style="color:#4be06b; font-size:9px;"></i> Online</span>
+                </div>
+                <div class="stat-item">
+                    <span class="num">290K+</span>
+                    <span class="label">Happy Users</span>
+                </div>
+                <div class="stat-item">
+                    <span class="num stars"><i class="fas fa-star"></i> 4.9</span>
+                    <span class="label">Rating</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon green"><i class="fas fa-headset"></i></span>
+                    <span class="num" style="font-size:13px;">24/7</span>
+                    <span class="label">Support</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon gold"><i class="fas fa-bolt"></i></span>
+                    <span class="num" style="font-size:13px;">Instant</span>
+                    <span class="label">Delivery</span>
+                </div>
+            </div>
+
+            <div class="live-feed" id="liveFeed">
+                <span class="feed-dot"></span>
+                <span class="feed-icon"><i class="fas fa-shopping-cart"></i></span>
+                <span class="feed-text" id="feedText">
+                    <span class="highlight">J****n v****v</span> purchased <span class="card-type">MasterCard Gold</span>
+                </span>
+            </div>
+
+            <div class="discount-banner">
+                <i class="fas fa-tag"></i> Limited time offer! 46% off all cards today!
+            </div>
+
+            <div id="cardsContainer" class="show">
+                <div class="tabs" id="tabContainer">
+                    <span class="tab active" data-tab="all">All Cards</span>
+                    <span class="tab" data-tab="visa">VISA CARDS</span>
+                    <span class="tab" data-tab="master">MasterCard</span>
+                    <span class="tab" data-tab="premium">Premium Cards</span>
+                </div>
+
+                <div id="homeContent">
+                    <div class="section-title">
+                        <h3 id="categoryTitle">Available Cards</h3>
+                    </div>
+                    <div class="card-list" id="cardList"></div>
+                </div>
+            </div>
+
+            <div id="googlePlayContainer">
+                <div class="section-title">
+                    <h3>🎮 Google Play Gift Cards</h3>
+                </div>
+                <div class="card-list" id="googlePlayList"></div>
+            </div>
+
+            <!-- WhatsApp Support Button - Page -->
+            <a href="https://wa.me/918128866862?text=Hello%20Rabbit%20Zone%20Team%2C%20I%20need%20help%20with%20card%20purchase" target="_blank" rel="noopener" class="whatsapp-support-page">
+                <i class="fab fa-whatsapp"></i>
+                <span class="wa-text">WhatsApp Support</span>
+                <span class="wa-number">+91 8128866862</span>
+            </a>
+
+            <!-- Telegram Support Button - Page -->
+            <a href="https://t.me/Jacktrustedseller" target="_blank" rel="noopener" class="telegram-support-page">
+                <i class="fab fa-telegram"></i>
+                <span>Telegram Support</span>
+            </a>
+
+            <div class="bottom-nav">
+                <div class="nav-item active" data-page="home"><i class="fas fa-home"></i> Home</div>
+                <div class="nav-item" data-page="support"><i class="fas fa-headset"></i> Support</div>
+            </div>
+
+            <div class="made-with">Made with Replit <i class="fas fa-heart" style="color:#f5b042;"></i></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 3: PREVIEW -->
+        <!-- ============================================================ -->
+        <div class="page" id="previewPage">
+            <div class="top-bar" style="margin-bottom:12px;">
+                <div class="left">
+                    <div class="logo-small" style="width:30px;height:30px;"><span style="font-size:13px;">RZ</span></div>
+                    <h1 style="font-size:18px;">RABBIT ZONE</h1>
+                </div>
+                <div class="right">
+                    <span class="badge">PREVIEW</span>
+                </div>
+            </div>
+            <div class="card-preview-box" id="previewCardBox">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:20px; font-weight:700;" id="previewCardType">VISA BASIC</span>
+                    <span style="font-size:13px; background:#2a3648; padding:4px 14px; border-radius:40px;">Premium Virtual</span>
+                </div>
+                
+                <div id="creditCardDetails">
+                    <div class="row" style="margin-top:12px;">
+                        <span class="label">CARD HOLDER</span>
+                        <span class="value" id="previewHolder">J****n W****n</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">EXPIRES</span>
+                        <span class="value" id="previewExpiry">**/****</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">CVV</span>
+                        <span class="value">****</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="row">
+                        <span class="label">Card Type</span>
+                        <span class="value" id="previewType">VISA BASIC</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">Card Number</span>
+                        <span class="value" id="previewNumber">**** **** **** **** ****</span>
+                    </div>
+                </div>
+
+                <div id="googlePlayDetails" class="hidden">
+                    <div class="gp-code-display">
+                        <div class="gp-label">🎮 Google Play Gift Card</div>
+                        <div class="gp-code">****************</div>
+                        <div class="gp-balance-info">
+                            <strong id="gpBalanceInfo">₹2,000</strong> Balance
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="row">
+                    <span class="label">Price</span>
+                    <span class="price-lg" id="previewPrice">₹649</span>
+                </div>
+                <div class="row">
+                    <span class="label">Status</span>
+                    <span class="status-badge"><i class="fas fa-check-circle"></i> Available</span>
+                </div>
+                <div style="font-size:13px; color:#7b8fa8; margin-top:8px;">
+                    <i class="fas fa-lock" style="margin-right:6px;"></i> Full details will be revealed after payment verification
+                </div>
+            </div>
+            
+            <!-- ===== PAY NOW BUTTON ===== -->
+            <button class="btn-pay-now" id="payNowBtn">
+                <i class="fas fa-shopping-cart"></i> PAY NOW - <span id="payNowPrice">₹649</span>
+            </button>
+            
+            <div class="telegram-ask">
+                <a href="https://t.me/Jacktrustedseller" target="_blank" rel="noopener">
+                    <i class="fab fa-telegram"></i> Ask on Telegram before buying
+                </a>
+            </div>
+            <div style="margin-top:6px;">
+                <span class="back-link" id="backFromPreview"><i class="fas fa-arrow-left"></i> Back to Cards</span>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 4: UPI PAYMENT (QR + UTR) -->
+        <!-- ============================================================ -->
+        <div class="page" id="upiPage">
+            <div class="top-bar" style="margin-bottom:12px;">
+                <div class="left">
+                    <div class="logo-small" style="width:30px;height:30px;"><span style="font-size:13px;">RZ</span></div>
+                    <h1 style="font-size:18px;">RABBIT ZONE</h1>
+                </div>
+                <div class="right">
+                    <span class="badge">PAYMENT</span>
+                </div>
+            </div>
+            <div class="upi-payment-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                    <span style="font-weight:600; font-size:18px;" id="upiCardTitle">VISA BASIC</span>
+                    <span style="color:#ff3b3b; font-size:14px;">Complete payment within time</span>
+                </div>
+                <div class="row" style="margin:12px 0;">
+                    <span class="label">Time Left</span>
+                    <span class="timer-red" id="timerDisplay">05:00</span>
+                </div>
+                <div class="row">
+                    <span class="label">Amount to Pay</span>
+                    <span style="font-weight:700; font-size:22px; color:#f5b042;" id="upiAmount">₹649</span>
+                </div>
+                <div class="upi-box">
+                    <div style="font-weight:600; margin-bottom:10px;">Scan QR Code to Pay</div>
+                    <div class="flex-center">
+                        <div class="qr-container" id="qrContainer"></div>
+                    </div>
+                    <div style="margin:12px 0 6px; font-size:14px; color:#9aaec9;">Copy UPI ID:</div>
+                    <div class="upi-id" id="upiIdDisplay">Q505080343@ybl</div>
+                    <button class="copy-btn" id="copyUpiBtn"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+                <ol class="step-list">
+                    <li>Open any UPI app (GPay, PhonePe, Paytm)</li>
+                    <li>Send <strong id="upiStepAmount">₹649</strong> to the UPI ID above</li>
+                    <li>Copy the UTR / Transaction ID</li>
+                    <li>Paste it below and submit</li>
+                </ol>
+                <div style="margin-top:8px;">
+                    <label style="font-weight:500; color:#c7d9f0;">UTR / Transaction ID *</label>
+                    <input class="input-utr" id="utrInput" placeholder="Enter 12-digit UTR number" maxlength="20">
+                </div>
+                <button class="btn-submit-pay" id="submitUtrBtn"><i class="fas fa-check-circle"></i> PAYMENT DONE – SUBMIT UTR</button>
+                <div style="margin-top:10px; font-size:12px; color:#5a6f88; text-align:center;">Made with Replit</div>
+                <div style="margin-top:6px;">
+                    <span class="back-link" id="backFromUpi"><i class="fas fa-arrow-left"></i> Back</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 5: FAILED (Direct - No Waiting) -->
+        <!-- ============================================================ -->
+        <div class="page" id="failedPage">
+            <div style="text-align:center; padding:20px 10px;">
+                <div class="failed-icon"><i class="fas fa-times-circle"></i></div>
+                <h2>⚠️ Payment Failed</h2>
+                <p class="sub-text">
+                    We encountered an issue while processing your payment.<br>
+                    Please review the details below and try again.
+                </p>
+                <div class="failed-reasons">
+                    <ul style="list-style:none; padding:0;">
+                        <li><i class="fas fa-exclamation-triangle"></i> UTR number is invalid or already used</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Transaction timeout — payment took too long</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Insufficient funds in your UPI account</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> UPI ID does not exist or is inactive</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Bank server is temporarily unavailable</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Incorrect UPI PIN entered during transaction</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Transaction limit exceeded for this UPI ID</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Merchant UPI ID is currently blocked</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Network connectivity issue during payment</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> UTR number does not match the transaction</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Payment gateway encountered an error</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Transaction declined by your bank</li>
+                    </ul>
+                </div>
+                <button class="btn-retry" id="retryBtn"><i class="fas fa-redo"></i> Retry Payment</button>
+                <div style="margin-top:16px;">
+                    <span class="back-link" id="backFromFailed"><i class="fas fa-arrow-left"></i> Back to Home</span>
+                </div>
+                <div style="margin-top:20px; color:#3b4b5e; font-size:12px;">Made with Replit ❤️</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            let selectedCard = null;
+            let timerInterval = null;
+            let secondsLeft = 5 * 60;
+            let feedInterval = null;
+            let onlineInterval = null;
+            let onlineCount = 74;
+
+            const selectionPage = document.getElementById('selectionPage');
+            const cardsPage = document.getElementById('cardsPage');
+            const previewPage = document.getElementById('previewPage');
+            const upiPage = document.getElementById('upiPage');
+            const failedPage = document.getElementById('failedPage');
+
+            const homeContent = document.getElementById('homeContent');
+            const cardsContainer = document.getElementById('cardsContainer');
+            const googlePlayContainer = document.getElementById('googlePlayContainer');
+            const backFromPreview = document.getElementById('backFromPreview');
+            const backFromUpi = document.getElementById('backFromUpi');
+            const backFromFailed = document.getElementById('backFromFailed');
+            const retryBtn = document.getElementById('retryBtn');
+
+            const backHomeBtn = document.getElementById('backHomeBtn');
+
+            const navItems = document.querySelectorAll('.nav-item');
+            const cardList = document.getElementById('cardList');
+            const googlePlayList = document.getElementById('googlePlayList');
+            const feedText = document.getElementById('feedText');
+            const onlineCountEl = document.getElementById('onlineCount');
+
+            const topSupportLink = document.getElementById('topSupportLink');
+            const cardsSupportLink = document.getElementById('cardsSupportLink');
+
+            const previewCardType = document.getElementById('previewCardType');
+            const previewHolder = document.getElementById('previewHolder');
+            const previewExpiry = document.getElementById('previewExpiry');
+            const previewType = document.getElementById('previewType');
+            const previewNumber = document.getElementById('previewNumber');
+            const previewPrice = document.getElementById('previewPrice');
+            const payNowPrice = document.getElementById('payNowPrice');
+            const payNowBtn = document.getElementById('payNowBtn');
+
+            const creditCardDetails = document.getElementById('creditCardDetails');
+            const googlePlayDetails = document.getElementById('googlePlayDetails');
+            const gpBalanceInfo = document.getElementById('gpBalanceInfo');
+
+            // UPI Page Elements
+            const upiCardTitle = document.getElementById('upiCardTitle');
+            const upiAmount = document.getElementById('upiAmount');
+            const upiStepAmount = document.getElementById('upiStepAmount');
+            const timerDisplay = document.getElementById('timerDisplay');
+            const qrContainer = document.getElementById('qrContainer');
+            const upiIdDisplay = document.getElementById('upiIdDisplay');
+            const copyUpiBtn = document.getElementById('copyUpiBtn');
+            const utrInput = document.getElementById('utrInput');
+            const submitUtrBtn = document.getElementById('submitUtrBtn');
+
+            const mainOptions = document.querySelectorAll('.main-option');
+
+            function showPage(pageId) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                const el = document.getElementById(pageId);
+                if (el) el.classList.add('active');
+            }
+
+            function updateOnlineCount() {
+                if (onlineCount < 2500) {
+                    const increment = Math.floor(Math.random() * 5) + 1;
+                    onlineCount = Math.min(onlineCount + increment, 2500);
+                    onlineCountEl.textContent = onlineCount;
+                    onlineCountEl.className = 'num flash-up';
+                    setTimeout(() => { onlineCountEl.className = 'num'; }, 600);
+                } else {
+                    if (onlineInterval) {
+                        clearInterval(onlineInterval);
+                        onlineInterval = null;
+                    }
+                }
+            }
+
+            function startOnlineIncrease() {
+                if (onlineInterval) clearInterval(onlineInterval);
+                onlineCount = 74;
+                onlineCountEl.textContent = onlineCount;
+                onlineInterval = setInterval(updateOnlineCount, 2000 + Math.random() * 2000);
+            }
+
+            const firstNames = ['James', 'Oliver', 'William', 'Henry', 'Thomas', 'Daniel', 'Alexander', 'Samuel', 'George',
+                'Liam', 'Noah', 'Mason', 'Logan', 'Ethan', 'Jacob', 'Michael', 'Edward', 'Arthur', 'Charles', 'Frederick'
+            ];
+            const lastNames = ['Wilson', 'Thompson', 'Brown', 'Johnson', 'Taylor', 'Anderson', 'Thomas', 'Harris', 'Clark',
+                'Lewis', 'King', 'Young', 'Scott', 'Green', 'Adams', 'Baker', 'Nelson', 'Carter', 'Mitchell', 'Roberts',
+                'Bennett', 'Stewart', 'Campbell', 'Morgan', 'Richardson', 'Parker', 'Hamilton'
+            ];
+            const cardTypes = ['VISA Platinum', 'MasterCard Gold', 'VISA Infinite', 'Premium Black', 'VISA Signature',
+                'MasterCard World', 'VISA Classic', 'Premium Infinite', 'MasterCard Titanium', 'VISA Premium'
+            ];
+
+            function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+            function generateFeedMessage() {
+                const first = getRandom(firstNames);
+                const last = getRandom(lastNames);
+                const maskedFirst = first.charAt(0) + '****' + first.slice(-1);
+                const maskedLast = last.charAt(0) + '****' + last.slice(-1);
+                const card = getRandom(cardTypes);
+                return {
+                    display: `${maskedFirst} ${maskedLast}`,
+                    card: card,
+                    full: `<span class="highlight">${maskedFirst} ${maskedLast}</span> purchased <span class="card-type">${card}</span>`
+                };
+            }
+
+            function updateFeed() {
+                const msg = generateFeedMessage();
+                feedText.innerHTML = msg.full;
+            }
+
+            const allCards = [];
+            const visaNames = [
+                'James Wilson', 'Emma Thompson', 'Oliver Smith', 'Charlotte Brown',
+                'William Davis', 'Amelia Johnson', 'Henry Taylor', 'Isabella Martinez',
+                'Thomas Anderson', 'Sophia Thomas', 'Daniel Walker', 'Mia Robinson',
+                'Alexander Harris', 'Grace Clark', 'Samuel Lewis'
+            ];
+            for (let i = 0; i < 15; i++) {
+                const base = 449 + i * 100;
+                const limit = 20000 + i * 25000;
+                allCards.push({
+                    holder: visaNames[i % visaNames.length],
+                    type: 'VISA',
+                    network: 'VISA',
+                    price: base,
+                    currency: '₹',
+                    category: 'visa',
+                    cardClass: 'visa',
+                    cardNumber: '**** **** **** ****',
+                    expiry: '**/****',
+                    flag: '🇬🇧',
+                    limit: limit,
+                    balance: '₹' + (20000 + i * 25000).toLocaleString('en-IN'),
+                    isGooglePlay: false
+                });
+            }
+            const masterNames = [
+                'George Harris', 'Olivia Clark', 'Liam Walker', 'Ella Young',
+                'Noah King', 'Ava Wright', 'Mason Scott', 'Emily Green',
+                'Logan Adams', 'Charlotte Baker', 'Ethan Nelson', 'Amelia Carter',
+                'Jacob Mitchell', 'Harper Perez', 'Michael Roberts'
+            ];
+            for (let i = 0; i < 15; i++) {
+                const base = 499 + i * 200;
+                const limit = 40000 + i * 30000;
+                allCards.push({
+                    holder: masterNames[i % masterNames.length],
+                    type: 'MasterCard',
+                    network: 'MasterCard',
+                    price: base,
+                    currency: '₹',
+                    category: 'master',
+                    cardClass: 'master',
+                    cardNumber: '**** **** **** ****',
+                    expiry: '**/****',
+                    flag: '🇬🇧',
+                    limit: limit,
+                    balance: '₹' + (40000 + i * 30000).toLocaleString('en-IN'),
+                    isGooglePlay: false
+                });
+            }
+            const premiumNames = [
+                'Edward Bennett', 'Victoria Stewart', 'Arthur Mitchell',
+                'Eleanor Campbell', 'Charles Morgan', 'Alice Richardson',
+                'Frederick Parker', 'Lucy Anderson', 'George Thompson', 'Diana Hamilton'
+            ];
+            for (let i = 0; i < 10; i++) {
+                const base = 1499 + i * 500;
+                const limit = 100000 + i * 80000;
+                let cls = '';
+                if (i % 3 === 0) cls = 'gold';
+                else if (i % 3 === 1) cls = 'platinum';
+                else cls = 'black';
+                allCards.push({
+                    holder: premiumNames[i % premiumNames.length],
+                    type: 'Premium',
+                    network: (i % 2 === 0) ? 'VISA' : 'MasterCard',
+                    price: base,
+                    currency: '₹',
+                    category: 'premium',
+                    cardClass: cls,
+                    cardNumber: '**** **** **** ****',
+                    expiry: '**/****',
+                    flag: '🇬🇧',
+                    limit: limit,
+                    balance: '₹' + (100000 + i * 80000).toLocaleString('en-IN'),
+                    isGooglePlay: false
+                });
+            }
+
+            // Google Play Cards
+            const gpColors = ['gp-black', 'gp-white', 'gp-red', 'gp-green'];
+            const gpPrices = [249, 499, 749, 999, 1249, 1499, 1749, 1999, 2249, 2499, 2749, 2999, 3249];
+            const googlePlayCards = gpPrices.map((price, index) => {
+                const colorClass = gpColors[index % gpColors.length];
+                let balance;
+                if (index === 0) balance = 2000;
+                else if (index <= 4) balance = 2000 + (index * 1000);
+                else balance = 2000 + (4 * 1000) + ((index - 4) * 500);
+                return {
+                    price: price,
+                    label: '₹' + price.toLocaleString('en-IN'),
+                    color: colorClass,
+                    balance: '₹' + balance.toLocaleString('en-IN'),
+                    type: 'Google Play',
+                    currency: '₹',
+                    isGooglePlay: true,
+                    balanceAmount: balance
+                };
+            });
+
+            function renderGooglePlayCards() {
+                googlePlayList.innerHTML = '';
+                googlePlayCards.forEach((gp, idx) => {
+                    const wrapper = document.createElement('div');
+                    wrapper.style.cssText = 'display:flex; flex-direction:column; gap:4px; align-items:center; width:100%;';
+                    const div = document.createElement('div');
+                    div.className = `card-item google-play ${gp.color}`;
+                    div.innerHTML = `
+                        <div class="card-edge-glow"></div>
+                        <div class="card-top">
+                            <span class="google-play-icon"><i class="fab fa-google-play"></i></span>
+                            <span class="card-network">Google Play</span>
+                        </div>
+                        <div style="text-align:center; margin:8px 0 6px; position:relative; z-index:2;">
+                            <div style="font-size:20px; font-weight:700; color:#fff;">${gp.label}</div>
+                            <div style="font-size:11px; color:#8bddb0; margin-top:2px;">🎮 Gift Card</div>
+                        </div>
+                        <div class="card-bottom">
+                            <span class="card-holder">💳 Balance: ${gp.balance}</span>
+                            <span class="card-expiry">Instant</span>
+                        </div>
+                        <div class="card-price-limit">
+                            <span class="card-price">${gp.currency}${gp.price}</span>
+                            <span class="card-limit"><i class="fas fa-wallet"></i> Balance: <span class="limit-amount">${gp.balance}</span></span>
+                        </div>
+                    `;
+                    wrapper.appendChild(div);
+                    const btnWrap = document.createElement('div');
+                    btnWrap.className = 'buy-btn-wrapper';
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-buy-card';
+                    btn.innerHTML = '<i class="fas fa-shopping-cart"></i> BUY NOW';
+                    btn.cardData = {
+                        type: `Google Play ${gp.label}`,
+                        holder: 'Google Play Gift Card',
+                        price: gp.price,
+                        currency: '₹',
+                        network: 'Google Play',
+                        cardClass: 'google-play',
+                        isGooglePlay: true,
+                        balance: gp.balance,
+                        balanceAmount: gp.balanceAmount
+                    };
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const cardData = this.cardData;
+                        if (cardData) {
+                            openPreview(cardData);
+                        }
+                    });
+                    btnWrap.appendChild(btn);
+                    wrapper.appendChild(btnWrap);
+                    googlePlayList.appendChild(wrapper);
+                });
+            }
+
+            function renderCards(category) {
+                let filtered = [];
+                if (category === 'all') filtered = allCards;
+                else if (category === 'visa') filtered = allCards.filter(c => c.category === 'visa');
+                else if (category === 'master') filtered = allCards.filter(c => c.category === 'master');
+                else if (category === 'premium') filtered = allCards.filter(c => c.category === 'premium');
+                cardList.innerHTML = '';
+                filtered.forEach((card, idx) => {
+                    const wrapper = document.createElement('div');
+                    wrapper.style.cssText = 'display:flex; flex-direction:column; gap:4px; align-items:center; width:100%;';
+                    const div = document.createElement('div');
+                    div.className = `card-item ${card.cardClass || ''}`;
+                    let networkIcon = '<i class="fas fa-credit-card"></i>';
+                    if (card.network === 'VISA') networkIcon = '<i class="fab fa-cc-visa"></i>';
+                    else if (card.network === 'MasterCard') networkIcon = '<i class="fab fa-cc-mastercard"></i>';
+                    const limitFormatted = card.limit.toLocaleString('en-IN');
+                    div.innerHTML = `
+                        <div class="card-edge-glow"></div>
+                        <div class="card-top">
+                            <span class="card-chip"><i class="fas fa-microchip"></i></span>
+                            <span class="card-network">${networkIcon}</span>
+                        </div>
+                        <div class="card-number">**** **** **** ****</div>
+                        <div class="card-bottom">
+                            <span class="card-holder"><span class="flag">${card.flag}</span> ${card.holder}</span>
+                            <span class="card-expiry">**/****</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                            <span class="card-type-badge">${card.type}</span>
+                            <span style="font-size:10px; color:#8ab4ff;">${card.network}</span>
+                        </div>
+                        <div class="card-price-limit">
+                            <span class="card-price">${card.currency}${card.price}</span>
+                            <span class="card-limit"><i class="fas fa-infinity"></i> BALANCE: <span class="limit-amount">${card.balance}</span></span>
+                        </div>
+                    `;
+                    wrapper.appendChild(div);
+                    const btnWrap = document.createElement('div');
+                    btnWrap.className = 'buy-btn-wrapper';
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-buy-card';
+                    btn.innerHTML = '<i class="fas fa-shopping-cart"></i> BUY NOW';
+                    btn.cardData = card;
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const cardData = this.cardData;
+                        if (cardData) {
+                            openPreview(cardData);
+                        }
+                    });
+                    btnWrap.appendChild(btn);
+                    wrapper.appendChild(btnWrap);
+                    cardList.appendChild(wrapper);
+                });
+            }
+
+            function openSection(section) {
+                if (section === 'cards') {
+                    cardsContainer.classList.add('show');
+                    googlePlayContainer.classList.remove('show');
+                    renderCards('all');
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelector('.tab[data-tab="all"]').classList.add('active');
+                } else if (section === 'googleplay') {
+                    googlePlayContainer.classList.add('show');
+                    cardsContainer.classList.remove('show');
+                    renderGooglePlayCards();
+                }
+                showPage('cardsPage');
+                if (!feedInterval) {
+                    feedInterval = setInterval(updateFeed, 1000);
+                }
+                if (!onlineInterval) {
+                    startOnlineIncrease();
+                }
+            }
+
+            mainOptions.forEach(opt => {
+                opt.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    openSection(section);
+                });
+            });
+
+            function goBackHome() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                if (feedInterval) { clearInterval(feedInterval);
+                    feedInterval = null; }
+                if (onlineInterval) { clearInterval(onlineInterval);
+                    onlineInterval = null; }
+                showPage('selectionPage');
+            }
+
+            backHomeBtn.addEventListener('click', goBackHome);
+
+            function openTelegramSupport() {
+                window.open('https://t.me/Jacktrustedseller', '_blank');
+            }
+
+            let currentCategory = 'all';
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const cat = this.dataset.tab;
+                    currentCategory = cat;
+                    if (cardsContainer.classList.contains('show')) {
+                        renderCards(cat);
+                    }
+                });
+            });
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const page = this.dataset.page;
+                    if (page === 'home') {
+                        goBackHome();
+                    } else if (page === 'support') {
+                        openTelegramSupport();
+                    }
+                });
+            });
+
+            backFromPreview.addEventListener('click', function() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                showPage('cardsPage');
+            });
+            backFromUpi.addEventListener('click', function() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                showPage('previewPage');
+            });
+            backFromFailed.addEventListener('click', function() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                goBackHome();
+            });
+            retryBtn.addEventListener('click', function() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                showPage('upiPage');
+            });
+
+            topSupportLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                openTelegramSupport();
+            });
+            cardsSupportLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                openTelegramSupport();
+            });
+
+            // ============================================================
+            // OPEN PREVIEW
+            // ============================================================
+            function openPreview(card) {
+                selectedCard = card;
+                const isGP = card.isGooglePlay === true;
+
+                if (isGP) {
+                    creditCardDetails.classList.add('hidden');
+                    googlePlayDetails.classList.remove('hidden');
+                    previewCardType.textContent = card.type || 'Google Play Gift Card';
+                    previewCardType.style.color = '#4be06b';
+                    if (card.balance) {
+                        gpBalanceInfo.textContent = card.balance;
+                    }
+                } else {
+                    creditCardDetails.classList.remove('hidden');
+                    googlePlayDetails.classList.add('hidden');
+                    previewCardType.textContent = card.type || 'VISA BASIC';
+                    previewCardType.style.color = '#f5b042';
+                    if (card.holder) {
+                        const parts = card.holder.split(' ');
+                        let maskedHolder = '';
+                        parts.forEach((p, i) => {
+                            if (p.length > 2) {
+                                maskedHolder += p.charAt(0) + '****' + p.slice(-1);
+                            } else {
+                                maskedHolder += p;
+                            }
+                            if (i < parts.length - 1) maskedHolder += ' ';
+                        });
+                        previewHolder.textContent = maskedHolder;
+                    }
+                    previewExpiry.textContent = '**/****';
+                    previewType.textContent = card.type || 'VISA BASIC';
+                    previewNumber.textContent = '**** **** **** ****';
+                }
+
+                const priceStr = `${card.currency || '₹'}${card.price}`;
+                previewPrice.textContent = priceStr;
+                payNowPrice.textContent = priceStr;
+
+                showPage('previewPage');
+
+                if (feedInterval) { clearInterval(feedInterval);
+                    feedInterval = null; }
+                if (onlineInterval) { clearInterval(onlineInterval);
+                    onlineInterval = null; }
+            }
+
+            // ============================================================
+            // PAY NOW - OPEN UPI PAGE WITH QR CODE
+            // ============================================================
+            payNowBtn.addEventListener('click', function() {
+                if (!selectedCard) {
+                    alert('No card selected!');
+                    return;
+                }
+
+                upiCardTitle.textContent = selectedCard.type || selectedCard.label || 'Gift Card';
+                const priceStr = `${selectedCard.currency || '₹'}${selectedCard.price}`;
+                upiAmount.textContent = priceStr;
+                upiStepAmount.textContent = priceStr;
+
+                generateQR('Q505080343@ybl', selectedCard.price);
+                startTimer();
+
+                showPage('upiPage');
+
+                if (feedInterval) { clearInterval(feedInterval);
+                    feedInterval = null; }
+                if (onlineInterval) { clearInterval(onlineInterval);
+                    onlineInterval = null; }
+            });
+
+            // ============================================================
+            // QR CODE GENERATION
+            // ============================================================
+            function generateQR(upiId, amount) {
+                const upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=RabbitZone&am=${amount}&cu=INR`;
+                qrContainer.innerHTML = '';
+                try {
+                    new QRCode(qrContainer, {
+                        text: upiUrl,
+                        width: 180,
+                        height: 180,
+                        colorDark: '#000000',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                } catch (e) {
+                    qrContainer.innerHTML =
+                        `<div style="color:#000; padding:10px; background:#fff; border-radius:12px;">QR error</div>`;
+                }
+            }
+
+            // ============================================================
+            // TIMER
+            // ============================================================
+            function startTimer() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                secondsLeft = 5 * 60;
+                updateTimerDisplay();
+                timerInterval = setInterval(() => {
+                    secondsLeft--;
+                    if (secondsLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        timerDisplay.textContent = '00:00';
+                        timerDisplay.style.color = '#ff0000';
+                        timerDisplay.style.textShadow = '0 0 40px rgba(255,0,0,0.8)';
+                    } else {
+                        updateTimerDisplay();
+                    }
+                }, 1000);
+            }
+
+            function updateTimerDisplay() {
+                const mins = Math.floor(secondsLeft / 60);
+                const secs = secondsLeft % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+                const intensity = 1 - (secondsLeft / (5 * 60));
+                const glow = Math.min(intensity * 2, 1);
+                timerDisplay.style.textShadow = `0 0 ${20 + glow * 30}px rgba(255,50,50,${0.3 + glow * 0.6})`;
+            }
+
+            // ============================================================
+            // COPY UPI ID
+            // ============================================================
+            copyUpiBtn.addEventListener('click', function() {
+                const text = 'Q505080343@ybl';
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        alert('UPI ID copied: ' + text);
+                    }).catch(() => { fallbackCopy(text); });
+                } else {
+                    fallbackCopy(text);
+                }
+            });
+
+            function fallbackCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                alert('UPI ID copied: ' + text);
+            }
+
+            // ============================================================
+            // SUBMIT UTR - DIRECT FAILED PAGE (NO WAITING)
+            // ============================================================
+            submitUtrBtn.addEventListener('click', function() {
+                const utr = utrInput.value.trim();
+                if (!utr) {
+                    alert('Please enter the UTR / Transaction ID');
+                    return;
+                }
+                if (utr.length < 6) {
+                    alert('UTR should be at least 6 characters');
+                    return;
+                }
+
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+
+                // Directly show Failed Page
+                showPage('failedPage');
+            });
+
+            // ─── INIT ───
+            selectionPage.classList.add('active');
+            showPage('selectionPage');
+
+            upiIdDisplay.textContent = 'Q505080343@ybl';
+            updateFeed();
+
+            onlineCount = 74;
+            onlineCountEl.textContent = onlineCount;
+
+        })();
+    </script>
+
+</body>
+</html>
